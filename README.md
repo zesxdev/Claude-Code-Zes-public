@@ -90,3 +90,13 @@ The **private** companion repo carries the full permissive config (personal box)
 - Companion repo (**private**): `zesxdev/Claude-Code-Zes` — full permissive agent
   config bundle for Hermes / Codex / Claude. To clone it you must be an authorized
   collaborator on that private repo.
+
+## ZES Trinity
+
+Part of the three-agent ZES family. See [`TRINITY.md`](TRINITY.md) and
+[`zes-trinity.json`](zes-trinity.json) for how **Claude** (this repo), **Codex**
+([`zesxdev/Codex-App-Zes`](https://github.com/zesxdev/Codex-App-Zes)), and
+**Hermes** ([`zesxdev/Hermes-Agent-Zes`](https://github.com/zesxdev/Hermes-Agent-Zes))
+share memory and install/configure their public tooling.
+
+> Private backup: `zesxdev/Claude-Code-Zes-private` (collaborator-only).

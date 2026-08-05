@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "name": "ZES Agent Trinity",
+    "version": "1.0.0",
+    "description": "The three-agent ZES family — Hermes (orchestrator/memory), Codex (coding executor), Claude Code (reasoning/review). Their public tooling repos share this file for orientation and cross-linking.",
+    "license": "MIT",
+    "updated": "2026-08-05"
+  },
+  "agents": {
+    "hermes": {
+      "role": "Eldest. Orchestrator, memory curator, self-improvement engine.",
+      "repo": "zesxdev/Hermes-Agent-Zes",
+      "status": "orchestrator"
+    },
+    "codex": {
+      "role": "Coding executor. Runs CLI / browser UI on opencode free tier.",
+      "repo": "zesxdev/Codex-App-Zes",
+      "status": "executor"
+    },
+    "claude": {
+      "role": "Youngest. Reasoning, code review, general assistance. Termux installer.",
+      "repo": "zesxdev/Claude-Code-Zes",
+      "status": "reasoner"
+    }
+  },
+  "sharing": {
+    "memoryHub": "~/.zes/memory_hub.sqlite",
+    "mcpMemory": "zes-memory-hub",
+    "versionMarker": "zes-trinity.json"
+  },
+  "privateBackups": {
+    "claude": "zesxdev/Claude-Code-Zes-private",
+    "codex": "zesxdev/Codex-Mobile-Zes",
+    "note": "Private backup repos are collaborator-only and never carry public-facing installers."
+  }
+}
