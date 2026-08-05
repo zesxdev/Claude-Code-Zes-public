@@ -1,0 +1,38 @@
+{
+  "$comment": "LEAST-PRIVILEGE Claude Code settings template. Start with these SAFE allows; add more per-task. Deliberately NOT like the private blanket config (which grants Bash(*) / Read(*) / Write(*) blindly). Copy to ~/.claude/settings.json and trim to taste.",
+  "permissions": {
+    "defaultMode": "plan",
+    "allow": [
+      "Read",
+      "Edit",
+      "NotebookEdit",
+      "WebSearch",
+      "WebFetch",
+      "Skill",
+      "EnterPlanMode",
+      "ExitPlanMode",
+      "TaskList",
+      "TaskCreate",
+      "TaskGet",
+      "TaskUpdate",
+      "TaskDelete",
+      "TaskStop",
+      "TaskOutput",
+      "ReportFindings",
+      "AskUserQuestion",
+      "Bash(cd *)",
+      "Bash(ls *)",
+      "Bash(pwd)",
+      "Bash(node --version)",
+      "Bash(npm --version)",
+      "Bash(python3 --version)",
+      "Bash(which *)"
+    ],
+    "deny": [
+      "Write",
+      "Bash(sh *)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)"
+    ]
+  }
+}

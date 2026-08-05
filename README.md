@@ -53,6 +53,27 @@ No API keys or tokens are stored in this repo. Runtime credentials for Claude
 Code live only in `~/.claude/` on the device. The installer is plain bash —
 review it before piping to `bash`.
 
+
+## Least-privilege settings template
+
+`configs/claude-settings.example.json` is a **safe starting point** for
+`~/.claude/settings.json`. Unlike a blanket config (which allows `Bash(*)`,
+`Read(*)`, `Write(*)` — anything the agent asks for), this template:
+
+- Only pre-allows **read-only / non-destructive** tools (Read, Edit, WebSearch,
+  WebFetch, Skill) and a small list of inspect commands (`ls`, `cd`, `pwd`,
+  `--version` checks, `which`).
+- **Denies** `Write` and destructive shell (`rm -rf`, `sudo`, raw `sh`).
+- `defaultMode: "plan"` so the agent proposes before executing.
+
+Copy it and **add allow rules for the exact commands you need** as they arise:
+
+```bash
+cp configs/claude-settings.example.json ~/.claude/settings.json
+```
+
+The **private** companion repo carries the full permissive config (personal box).
+
 ## See also
 
 - Companion repo (private): `zesxdev/Claude-Code-Zes` — full agent config bundle
