@@ -1,21 +1,23 @@
 # ZES Agent Trinity
 
-Three agents, shared memory, public tooling repos:
+Three agents that make up ZES, plus the root system/skills repos:
 
-| Agent | Role | Public repo | Private backup |
-|---|---|---|---|
-| **Hermes** | Eldest — orchestrator, memory curator, self-improvement | `zesxdev/Hermes-Agent-Zes` | — |
-| **Codex** | Coding executor — CLI / browser UI (opencode free tier) | `zesxdev/Codex-App-Zes` | `zesxdev/Codex-Mobile-Zes` |
-| **Claude** | Youngest — reasoning, review, general assistance (Termux installer) | `zesxdev/Claude-Code-Zes` | `zesxdev/Claude-Code-Zes-private` |
+| Repo | Role | Visibility |
+|---|---|---|
+| `zesxdev/Hermes-Agent-Zes` | Eldest — orchestrator, memory curator, self-improvement | public |
+| `zesxdev/Codex-App-Zes` | Coding executor — CLI / browser UI (opencode free tier) | public |
+| `zesxdev/Claude-Code-Zes` | Youngest — reasoning, review, general assistance (Termux installer) | public |
+| `zesxdev/zes` | ZES system home — scripts, config, installer entry | public |
+| `zesxdev/zes-skills` | ZES skills + MCP servers | public |
 
-## How they share
+Private backups: `zesxdev/Claude-Code-Zes-private`, `zesxdev/Codex-Mobile-Zes`
+(collaborator-only, never carry public installers).
 
-- **Memory**: all three read/write the shared hub at `~/.zes/memory_hub.sqlite`
-  (exposed to agents via the `zes-memory-hub` MCP server).
-- **Policy**: public repos ship only installers / safe configs — **never** real
-  API keys, bot tokens, or owner IDs. Live credentials live only on-device
-  (`~/.secure-credentials/master.env`, `~/.claude`, `~/.codex`).
-- **Machine field**: run them on any Termux/Android / Linux / Windows box; the
-  public repos are the canonical installers.
+## Sharing
 
-See `zes-trinity.json` for the structured machine-readable version.
+- All agents read/write the shared memory hub at `~/.zes/memory_hub.sqlite`
+  (exposed via the `zes-memory-hub` MCP server).
+- Public repos ship only installers / safe configs — **never** real API keys,
+  bot tokens, or owner IDs. Live credentials live only on-device.
+
+See `zes-trinity.json` (v1.1.0) for the machine-readable version.

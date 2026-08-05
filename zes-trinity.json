@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "ZES Agent Trinity",
-    "version": "1.0.0",
-    "description": "The three-agent ZES family — Hermes (orchestrator/memory), Codex (coding executor), Claude Code (reasoning/review). Their public tooling repos share this file for orientation and cross-linking.",
+    "version": "1.1.0",
+    "description": "The three-agent ZES family — Hermes (orchestrator/memory), Codex (coding executor), Claude Code (reasoning/review) — plus the root system/skills repos that host the shared tooling. Public repos share this file for orientation and cross-linking.",
     "license": "MIT",
     "updated": "2026-08-05"
   },
@@ -21,6 +21,18 @@
       "role": "Youngest. Reasoning, code review, general assistance. Termux installer.",
       "repo": "zesxdev/Claude-Code-Zes",
       "status": "reasoner"
+    }
+  },
+  "root": {
+    "systemHome": {
+      "repo": "zesxdev/zes",
+      "role": "ZES system home — scripts, config, installer entry.",
+      "status": "root"
+    },
+    "skills": {
+      "repo": "zesxdev/zes-skills",
+      "role": "ZES skills + MCP servers (CDP, filesystem, REST, DB, email, OCR, PDF, sheets, Slack, SSH, system).",
+      "status": "root"
     }
   },
   "sharing": {
