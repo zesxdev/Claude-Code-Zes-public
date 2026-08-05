@@ -2,11 +2,11 @@
 # install-claude.sh — one-command Claude Code installer for Termux/Android.
 # Pulls the real Claude Code installer + a least-privilege settings template.
 #
-#   curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/install-claude.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes/master/install-claude.sh | bash
 #
 set -euo pipefail
 
-BASE="https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master"
+BASE="https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes/master"
 
 echo "==> Step 1/2: Claude Code Termux installer"
 curl -fsSL --retry 3 "$BASE/claude-codex.sh" -o /tmp/claude-codex.sh

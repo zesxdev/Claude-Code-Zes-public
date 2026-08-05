@@ -11,7 +11,7 @@ in app context where `/tmp` isn't writable.
 ## Install (recommended — Claude Code + settings template)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/install-claude.sh | bash
+curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes/master/install-claude.sh | bash
 ```
 
 This single file installs Claude Code AND a least-privilege `~/.claude/settings.json`
@@ -20,7 +20,7 @@ This single file installs Claude Code AND a least-privilege `~/.claude/settings.
 ## Install (raw installer — control everything)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/claude-codex.sh | bash
+curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes/master/claude-codex.sh | bash
 ```
 
 Install both Claude Code + Codex (target `both`): interactive prompt, or:
