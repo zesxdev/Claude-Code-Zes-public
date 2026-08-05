@@ -8,7 +8,16 @@ in app context where `/tmp` isn't writable.
 
 > For Codex CLI use the official installer. This project focuses on Claude Code.
 
-## Install
+## Install (recommended — Claude Code + settings template)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/install-claude.sh | bash
+```
+
+This single file installs Claude Code AND a least-privilege `~/.claude/settings.json`
+(only if you don't already have one).
+
+## Install (raw installer — control everything)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/claude-codex.sh | bash
@@ -20,12 +29,14 @@ Install both Claude Code + Codex (target `both`): interactive prompt, or:
 curl -fsSL .../claude-codex.sh | bash -s -- install claude   # Claude Code only
 curl -fsSL .../claude-codex.sh | bash -s -- install codex    # Codex only
 curl -fsSL .../claude-codex.sh | bash -s -- install both     # both
+# (replace "..." with the full raw.githubusercontent URL above)
 ```
 
 Uninstall keeps `~/.claude`/`~/.codex` auth + config and rc-file PATH entries:
 
 ```bash
-curl -fsSL .../claude-codex.sh | bash -s -- uninstall claude
+curl -fsSL .../claude-codex.sh | bash -s -- uninstall claude   # Claude Code only
+curl -fsSL .../claude-codex.sh | bash -s -- uninstall codex    # Codex only
 ```
 
 ## What it configures
@@ -76,5 +87,6 @@ The **private** companion repo carries the full permissive config (personal box)
 
 ## See also
 
-- Companion repo (private): `zesxdev/Claude-Code-Zes` — full agent config bundle
-  for Hermes / Codex / Claude.
+- Companion repo (**private**): `zesxdev/Claude-Code-Zes` — full permissive agent
+  config bundle for Hermes / Codex / Claude. To clone it you must be an authorized
+  collaborator on that private repo.
