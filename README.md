@@ -1,0 +1,59 @@
+# Claude-Code-Zes — Termux/Android Claude Code installer
+
+One-command installer for **Claude Code** (the CLI agent for this project) on
+Termux/Android (`aarch64`). Handles everything the official installer doesn't
+for a Termux environment: bun-section extraction, resolv.conf patch, TLS CA
+anchors, `TMPDIR` workaround, and a PATH wrapper — so `claude` runs correctly
+in app context where `/tmp` isn't writable.
+
+> For Codex CLI use the official installer. This project focuses on Claude Code.
+
+## Install
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zesxdev/Claude-Code-Zes-public/master/claude-codex.sh | bash
+```
+
+Install both Claude Code + Codex (target `both`): interactive prompt, or:
+
+```bash
+curl -fsSL .../claude-codex.sh | bash -s -- install claude   # Claude Code only
+curl -fsSL .../claude-codex.sh | bash -s -- install codex    # Codex only
+curl -fsSL .../claude-codex.sh | bash -s -- install both     # both
+```
+
+Uninstall keeps `~/.claude`/`~/.codex` auth + config and rc-file PATH entries:
+
+```bash
+curl -fsSL .../claude-codex.sh | bash -s -- uninstall claude
+```
+
+## What it configures
+
+- Installs the bun-packaged `linux-arm64` Claude Code binary, extracts `cli.js`,
+  and patches the sandbox `TMPDIR` + browser-bridge paths for Termux.
+- Installs Node runtime shims (`ws`, `undici`, `yaml`, `ajv`, `node-fetch`, …)
+  as siblings of `cli.js`.
+- Writes a `~/.local/bin/claude` wrapper that sets `TMPDIR`
+  (`$PREFIX/tmp`), `SSL_CERT_FILE`/`SSL_CERT_DIR`/`NODE_EXTRA_CA_CERTS`, and
+  `USE_BUILTIN_RIPGREP=0` / `DISABLE_AUTOUPDATER=1`.
+- Patches the codex binary's `/etc/resolv.conf` → FD 9 + writes a resolver file
+  (only used for the `codex` target).
+- Adds `~/.local/bin` to PATH in `~/.bashrc`, `~/.zshrc`, `~/.zshenv`,
+  `~/.config/fish/config.fish`.
+
+## Requirements
+
+- Termux (`pkg install nodejs python3 ripgrep binutils ca-certificates curl`)
+- `aarch64` (arm64) Android. The installer fetches the `linux-arm64` Claude build.
+
+## Security
+
+No API keys or tokens are stored in this repo. Runtime credentials for Claude
+Code live only in `~/.claude/` on the device. The installer is plain bash —
+review it before piping to `bash`.
+
+## See also
+
+- Companion repo (private): `zesxdev/Claude-Code-Zes` — full agent config bundle
+  for Hermes / Codex / Claude.
